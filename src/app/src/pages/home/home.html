@@ -7,7 +7,7 @@
     <p>My name is Ian Rodriguez, and I am personally invested in the intersection between technology and the humanities. My projects primarily focus on natural language processing (NLP), human-computer interaction (HCI), and data science and pipelines.</p>
     <p>Currently, I am finishing a Bachelor's degree in Computer Science at the University of Alaska Fairbanks, and will be graduating in May 2027. I am also an intern at <a href="https://www.asf.alaska.edu/" target="_blank" rel="noopener noreferrer">Alaska Satellite Facility</a>.</p>
     <p>This website will allow you to learn about my academic, professional, and personal projects.</p>
-    <p>Please visit my <a routerLink="/pages/cv/">CV page</a> to learn more about my background and for contact information.</p>
+    <p>Please visit my <a [routerLink]="['/pages/personal-docs']" [queryParams]="{ doc: 'resume'}">resume page</a> to learn more about my background and for contact information.</p>
 
     <section class="tagcloud-wrapper" aria-label="Areas of interest and technical skills">
       <div
