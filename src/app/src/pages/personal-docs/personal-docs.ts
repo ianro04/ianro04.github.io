@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TUI_DARK_MODE } from '@taiga-ui/core';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 
@@ -16,6 +18,12 @@ import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 })
 export class PersonalDocs {
   private readonly darkMode = inject(TUI_DARK_MODE);
+  private readonly queryParams = toSignal(inject(ActivatedRoute).queryParamMap);
+  protected readonly documentSource = computed(() =>
+    this.queryParams()?.get('doc') === 'resume'
+      ? 'IR_Resume.pdf'
+      : 'IR_CV.pdf',
+  );
   protected readonly viewerTheme = computed(() =>
     this.darkMode() ? 'dark' : 'light',
   );

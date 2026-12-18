@@ -8,7 +8,37 @@
           <ng-icon class="home-icon-filled" name="fluentHomeFilled" size="28" aria-hidden="true"></ng-icon>
         </a>
       </li>
-      <li><a routerLink="/pages/personal-docs/">CV & Resume</a></li>
+      <li>
+        <button
+          type="button"
+          class="personal-docs-trigger"
+          [tuiDropdown]="personalDocsDropdown"
+          tuiDropdownAuto
+          tuiDropdownHover
+          tuiDropdownRole="listbox"
+          aria-haspopup="listbox"
+        >
+          CV & Resume
+        </button>
+        <ng-template #personalDocsDropdown>
+          <tui-data-list aria-label="Personal documents" size="l">
+            <a
+              tuiOption
+              routerLink="/pages/personal-docs"
+              [queryParams]="{ doc: 'cv' }"
+            >
+              CV
+            </a>
+            <a
+              tuiOption
+              routerLink="/pages/personal-docs"
+              [queryParams]="{ doc: 'resume' }"
+            >
+              Resume
+            </a>
+          </tui-data-list>
+        </ng-template>
+      </li>
       <li><a routerLink="/pages/cs/">Software Projects</a></li>
       <li><a routerLink="/pages/nlp/">NLP & Data Science Projects</a></li>
     </ul>

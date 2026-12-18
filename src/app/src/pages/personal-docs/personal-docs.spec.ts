@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal, WritableSignal } from '@angular/core';
+import { ActivatedRoute, convertToParamMap, ParamMap } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 import { TUI_DARK_MODE } from '@taiga-ui/core';
 import { NgxExtendedPdfViewerComponent } from 'ngx-extended-pdf-viewer';
 import { By } from '@angular/platform-browser';
@@ -11,13 +13,18 @@ describe('PersonalDocs', () => {
   let component: PersonalDocs;
   let fixture: ComponentFixture<PersonalDocs>;
   let darkMode: WritableSignal<boolean>;
+  let queryParamMap: BehaviorSubject<ParamMap>;
 
   beforeEach(async () => {
     darkMode = signal(false);
+    queryParamMap = new BehaviorSubject(convertToParamMap({ doc: 'cv' }));
 
     await TestBed.configureTestingModule({
       imports: [PersonalDocs],
-      providers: [{ provide: TUI_DARK_MODE, useValue: darkMode }],
+      providers: [
+        { provide: TUI_DARK_MODE, useValue: darkMode },
+        { provide: ActivatedRoute, useValue: { queryParamMap } },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PersonalDocs);
@@ -49,5 +56,18 @@ describe('PersonalDocs', () => {
 
     expect(viewer.theme()).toBe('dark');
     expect(viewer.backgroundColor()).toBe('#141a22');
+  });
+
+  it('should select the PDF matching the document query parameter', () => {
+    const viewer = fixture.debugElement.query(
+      By.directive(NgxExtendedPdfViewerComponent),
+    ).componentInstance as NgxExtendedPdfViewerComponent;
+
+    expect(viewer.src()).toBe('IR_CV.pdf');
+
+    queryParamMap.next(convertToParamMap({ doc: 'resume' }));
+    fixture.detectChanges();
+
+    expect(viewer.src()).toBe('IR_Resume.pdf');
   });
 });

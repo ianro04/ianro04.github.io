@@ -53,6 +53,27 @@
       display: none;
     }
 
+    .personal-docs-trigger {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: @nav-color;
+      font: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: @link-hover;
+      }
+
+      &:focus-visible {
+        outline: 2px solid @link-hover;
+        outline-offset: 4px;
+      }
+    }
+
     .home-link:hover,
     .home-link:focus-visible {
       .home-icon-outline {
