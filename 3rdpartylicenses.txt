@@ -548,7 +548,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 --------------------------------------------------------------------------------
-Package: @ng-web-apis/common
+Package: @taiga-ui/core
 License: "Apache-2.0"
 
                                  Apache License
@@ -743,7 +743,7 @@ License: "Apache-2.0"
    limitations under the License.
 
 --------------------------------------------------------------------------------
-Package: @taiga-ui/core
+Package: @ng-web-apis/common
 License: "Apache-2.0"
 
                                  Apache License
