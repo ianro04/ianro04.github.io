@@ -3,24 +3,24 @@ import { signal, WritableSignal } from '@angular/core';
 import { TUI_DARK_MODE } from '@taiga-ui/core';
 import { NgxExtendedPdfViewerComponent } from 'ngx-extended-pdf-viewer';
 import { By } from '@angular/platform-browser';
-import { CV } from './cv';
+import { PersonalDocs } from './personal-docs';
 import * as fs from 'fs';
 import * as path from 'path';
 
-describe('CV', () => {
-  let component: CV;
-  let fixture: ComponentFixture<CV>;
+describe('PersonalDocs', () => {
+  let component: PersonalDocs;
+  let fixture: ComponentFixture<PersonalDocs>;
   let darkMode: WritableSignal<boolean>;
 
   beforeEach(async () => {
     darkMode = signal(false);
 
     await TestBed.configureTestingModule({
-      imports: [CV],
+      imports: [PersonalDocs],
       providers: [{ provide: TUI_DARK_MODE, useValue: darkMode }],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CV);
+    fixture = TestBed.createComponent(PersonalDocs);
     component = fixture.componentInstance;
     fixture.detectChanges();
     await fixture.whenStable();

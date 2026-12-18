@@ -4,8 +4,8 @@ import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 
 @Component({
   imports: [NgxExtendedPdfViewerModule],
-  selector: 'app-cv',
-  templateUrl: './cv.html',
+  selector: 'app-personal-docs',
+  templateUrl: './personal-docs.html',
   styles: `
     :host {
       display: block;
@@ -14,7 +14,7 @@ import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
     }
   `
 })
-export class CV {
+export class PersonalDocs {
   private readonly darkMode = inject(TUI_DARK_MODE);
   protected readonly viewerTheme = computed(() =>
     this.darkMode() ? 'dark' : 'light',

@@ -14,4 +14,11 @@ You can visit the site [here](https://ianro04.github.io/).
 
 ## Licensing
 
-All underlying source code is licensed under the MIT License, as seen in `LICENSE`. All rights reserved for my personal information, resume/CV, and any interactive demos. For third-party package licenses, see `3rdpartylicenses.txt` on the gh-pages branch.
+The source code for this portfolio is licensed under the MIT License.
+See [LICENSE](LICENSE) for details.
+
+All personal content, including my resume, CV, personal information,
+and interactive demos, is © Ian Rodriguez. All rights reserved.
+
+Third-party software licenses are documented in
+`3rdpartylicenses.txt` on the `gh-pages` branch.

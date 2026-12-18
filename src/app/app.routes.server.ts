@@ -2,7 +2,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
   {
-    path: 'pages/cv',
+    path: 'pages/personal-docs',
     renderMode: RenderMode.Client,
   },
   {
